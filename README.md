@@ -43,18 +43,45 @@ Delay.h, stdutils.h, gpioi.h
 
 # PIN DIAGRAM :
  
+<img width="1048" height="656" alt="{2E5D9780-ACB3-4BF3-A1AB-95BBDF978CDC}" src="https://github.com/user-attachments/assets/822c4892-f0f3-4363-a68d-1ca25433366e" />
 
 # CIRCUIT DIAGRAM:
- 
+ <img width="1057" height="531" alt="image" src="https://github.com/user-attachments/assets/8b22b508-f456-4e88-9468-c4854219f2b5" />
+
  
 # PROGRAM:
 
+#include <lpc17xx.h>
+#include "delay.h"      
+#include "gpio.h"
 
+#define LED P1_29        
+
+/* start the main program */
+int main()
+{
+    SystemInit();                         
+    GPIO_PinFunction(LED,PINSEL_FUNC_0);   
+    GPIO_PinDirection(LED,OUTPUT);        
+    GPIO_PinWrite(LED,LOW);
+
+    while(1)
+    {
+        /* Turn On all the leds and wait for 100ms */
+        GPIO_PinWrite(LED,HIGH);           
+        DELAY_ms(100);
+
+        GPIO_PinWrite(LED,LOW);           
+        DELAY_ms(100);
+    }
+}
  
 # Output:
 
+<img width="720" height="1280" alt="image" src="https://github.com/user-attachments/assets/15ecfc73-6efc-4905-bd3d-0d40f007bb22" />
 
-
+# Result:
+Thus, the LED blinking operation was successfully implemented and verified using an embedded system.
 
 
 
